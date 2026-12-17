@@ -1,11 +1,11 @@
 {
   "manifest_version": 2,
-  "id": "local.qwen-audio-tts",
+  "id": "sumesnow.qwen-voice",
   "name": "千问语音 · 百炼 TTS",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "在 MaiBot 原生回复中使用百炼云端语音，可选择已有音色、调整语音回复时机，并让聊天模型为朗读稿逐句选择语气。",
   "author": {
-    "name": "w2791199727-maker",
+    "name": "SumeSnow",
     "url": "https://github.com/w2791199727-maker"
   },
   "license": "MIT",

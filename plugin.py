@@ -298,7 +298,7 @@ class QwenAudioTTSPlugin(MaiBotPlugin):
         return self.ctx.paths.data_dir / "voice-settings.json"
 
     async def on_load(self) -> None:
-        self.ctx.logger.info("千问语音合成 1.2.0 已加载")
+        self.ctx.logger.info("千问语音合成 1.2.1 已加载")
 
     async def on_unload(self) -> None:
         self._voice_sessions.clear()
