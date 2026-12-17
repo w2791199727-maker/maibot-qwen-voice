@@ -1,0 +1,313 @@
+<style>
+  .qwen-settings {
+    --surface: var(--maibot-surface, #fff);
+    --background: var(--maibot-background, #f8f7f6);
+    --ink: var(--maibot-foreground, #241e1a);
+    --muted: var(--maibot-muted, #6c625a);
+    --border: var(--maibot-border, #e5ddd6);
+    --accent: var(--maibot-primary, #ad510b);
+    --danger: var(--maibot-danger, #b12b28);
+    --radius: var(--maibot-radius, 12px);
+    max-width: 840px;
+    margin: 0 auto;
+    padding: clamp(16px, 4vw, 36px);
+    color: var(--ink);
+    font: 14px/1.55 var(--maibot-font-body, system-ui, sans-serif);
+    overflow-wrap: anywhere;
+  }
+  .qwen-settings * { box-sizing: border-box; }
+  .qwen-settings h1 { margin: 0; font-size: 26px; line-height: 1.25; }
+  .qwen-settings h2 { margin: 0 0 4px; font-size: 17px; }
+  .qwen-settings p { margin: 5px 0 0; color: var(--muted); }
+  .qwen-settings .header, .qwen-settings .footer {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  }
+  .qwen-settings .header { margin-bottom: 20px; }
+  .qwen-settings .badge {
+    border: 1px solid var(--border); border-radius: 20px; padding: 4px 10px; font-size: 12px;
+  }
+  .qwen-settings section {
+    margin-bottom: 14px; padding: clamp(14px, 3vw, 22px);
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  }
+  .qwen-settings fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
+  .qwen-settings .fields {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 18px;
+  }
+  .qwen-settings .full { grid-column: 1 / -1; }
+  .qwen-settings label { display: block; font-weight: 600; }
+  .qwen-settings input:not([type=checkbox]), .qwen-settings select, .qwen-settings textarea {
+    width: 100%; margin-top: 6px; border-radius: 8px; padding: 9px 10px;
+    color: var(--ink); background: var(--background); border: 1px solid var(--border); font: inherit;
+  }
+  .qwen-settings small { display: block; margin-top: 5px; color: var(--muted); font-size: 12px; }
+  .qwen-settings .toggle {
+    display: grid; grid-template-columns: minmax(0, 1fr) 32px 42px; gap: 10px;
+    position: relative; align-items: center; padding: 11px 0;
+  }
+  .qwen-settings .toggle + .toggle { border-top: 1px solid var(--border); }
+  .qwen-settings .toggle label { cursor: pointer; }
+  .qwen-settings input[role=switch] {
+    margin: 0; appearance: none; padding: 3px; border: 0; border-radius: 15px;
+    width: 42px; height: 24px; background: var(--muted); cursor: pointer;
+  }
+  .qwen-settings input[role=switch]::before {
+    content: ""; display: block; width: 18px; height: 18px; border-radius: 50%; background: white;
+  }
+  .qwen-settings input[role=switch]:checked { background: var(--accent); }
+  .qwen-settings input[role=switch]:checked::before { transform: translateX(18px); }
+  .qwen-settings .toggle:has(input:disabled) label, .qwen-settings input[role=switch]:disabled,
+  .qwen-settings textarea:disabled { opacity: .55; cursor: default; }
+  .qwen-settings .guide-title {
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
+    gap: 8px; padding-top: 14px; border-top: 1px solid var(--border);
+  }
+  .qwen-settings textarea { min-height: 110px; resize: vertical; line-height: 1.65; }
+  .qwen-settings button {
+    padding: 8px 14px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface);
+    color: var(--ink); font: inherit; font-weight: 600; cursor: pointer;
+  }
+  .qwen-settings button[type=submit] {
+    background: var(--accent); border-color: var(--accent); color: var(--maibot-primary-foreground, #fff);
+  }
+  .qwen-settings button:disabled { opacity: .55; cursor: default; }
+  .qwen-settings button.help {
+    display: grid; place-items: center; width: 32px; height: 32px; padding: 0;
+    color: var(--muted); border: 0; background: transparent; cursor: help;
+  }
+  .qwen-settings button.help span {
+    width: 19px; height: 19px; border: 1.5px solid currentColor; border-radius: 50%;
+    font: 600 13px/17px system-ui, sans-serif; text-align: center;
+  }
+  .qwen-settings button.help[aria-expanded=true] { color: var(--accent); }
+  .qwen-settings [role=tooltip] {
+    position: absolute; z-index: 5; right: 0; bottom: calc(50% + 22px);
+    width: min(330px, 100%); padding: 11px 14px; border-radius: 10px;
+    background: var(--ink); color: var(--surface); font-size: 13px; line-height: 1.65;
+    box-shadow: 0 4px 16px #0002;
+  }
+  .qwen-settings [role=tooltip]::after {
+    content: ""; position: absolute; top: 100%; right: 62px; border: 6px solid transparent;
+    border-top-color: var(--ink); pointer-events: none;
+  }
+  .qwen-settings #voice-reset { padding: 4px 9px; font-size: 12px; color: var(--accent); }
+  .qwen-settings :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .qwen-settings #voice-status[data-error="true"] { color: var(--danger); }
+  @media (max-width: 520px) { .qwen-settings .fields { grid-template-columns: 1fr; } }
+</style>
+<main class="qwen-settings" lang="zh-CN">
+  <div class="header">
+    <div>
+      <h1>千问语音</h1>
+      <p>设置回复时使用的音色、语音时机和语气。</p>
+    </div>
+    <span class="badge" id="voice-key-state">正在读取配置</span>
+  </div>
+  <form id="voice-form">
+    <fieldset id="voice-fields" disabled>
+      <section aria-labelledby="voice-connection">
+        <h2 id="voice-connection">百炼连接与音色</h2>
+        <p>复刻音色须与创建音色时所选的模型和业务空间一致。</p>
+        <div class="fields">
+          <div class="full">
+            <label for="voice-url">DashScope URL</label>
+            <input type="url" id="voice-url" maxlength="200" spellcheck="false" required
+              placeholder="https://ws-….cn-beijing.maas.aliyuncs.com/api/v1" aria-describedby="voice-url-hint">
+            <small id="voice-url-hint">填写北京业务空间的 DashScope 地址，末尾为 /api/v1。</small>
+          </div>
+          <div class="full">
+            <label for="voice-key">API Key</label>
+            <input type="password" id="voice-key" maxlength="512" autocomplete="new-password"
+              spellcheck="false" aria-describedby="voice-key-hint">
+            <small id="voice-key-hint">留空会保留已保存的 Key。</small>
+          </div>
+          <div>
+            <label for="voice-model">合成模型</label>
+            <select id="voice-model">
+              <option value="qwen-audio-3.1-tts-plus">Qwen Audio 3.1 TTS Plus</option>
+              <option value="qwen-audio-3.1-tts-flash">Qwen Audio 3.1 TTS Flash</option>
+              <option value="qwen-audio-3.0-tts-plus">Qwen Audio 3.0 TTS Plus</option>
+              <option value="qwen-audio-3.0-tts-flash">Qwen Audio 3.0 TTS Flash</option>
+            </select>
+          </div>
+          <div>
+            <label for="voice-id">音色 ID</label>
+            <input id="voice-id" type="text" maxlength="160" spellcheck="false" required>
+          </div>
+        </div>
+      </section>
+      <section aria-labelledby="voice-policy">
+        <h2 id="voice-policy">语音回复时机</h2>
+        <p id="voice-summary" aria-live="polite">以下设置用于引导私聊和群聊中的语音选择。</p>
+        <div class="toggle">
+          <label for="voice-guidance">语音能力提示词注入</label>
+          <button type="button" class="help" aria-label="语音能力提示词注入说明" aria-controls="voice-guidance-tip" aria-expanded="false"><span>?</span></button>
+          <input type="checkbox" role="switch" id="voice-guidance" aria-describedby="voice-guidance-tip">
+          <div role="tooltip" id="voice-guidance-tip" hidden>告诉规划和回复模型可以用自己的声音说话，并说明如何发送。关闭后，下面两项和自定义提示词暂停生效，MaiBot 仍可按原有规则发送语音。</div>
+        </div>
+        <div class="toggle">
+          <label for="voice-auto">允许模型自主选择语音</label>
+          <button type="button" class="help" aria-label="允许模型自主选择语音说明" aria-controls="voice-auto-tip" aria-expanded="false"><span>?</span></button>
+          <input type="checkbox" role="switch" id="voice-auto" aria-describedby="voice-auto-tip">
+          <div role="tooltip" id="voice-auto-tip" hidden>开启时，模型可以在安慰、玩笑、道晚安等场景自行选用语音。关闭时，提示模型只在对方明确要求或继续试音时考虑语音。</div>
+        </div>
+        <div class="toggle">
+          <label for="voice-requested">明确要求语音时优先使用语音</label>
+          <button type="button" class="help" aria-label="明确要求语音时优先使用语音说明" aria-controls="voice-requested-tip" aria-expanded="false"><span>?</span></button>
+          <input type="checkbox" role="switch" id="voice-requested" aria-describedby="voice-requested-tip">
+          <div role="tooltip" id="voice-requested-tip" hidden>对方要求听声音、朗读或试音时，提示模型优先发语音。如果还要文字，就两种都发。关闭后取消这条优先规则，模型仍可回应语音请求。</div>
+        </div>
+        <div class="guide-title">
+          <label for="voice-guide">自定义语音引导提示词</label>
+          <button type="button" id="voice-reset">恢复默认</button>
+        </div>
+        <textarea id="voice-guide" rows="4" maxlength="2000" aria-describedby="voice-guide-hint"></textarea>
+        <small id="voice-guide-hint">这段话会发给规划模型。上方开关的规则会自动附加，无需重复填写。最多 2000 字，留空保存会恢复默认内容。</small>
+      </section>
+      <section aria-labelledby="voice-style">
+        <h2 id="voice-style">语音表达</h2>
+        <div class="toggle">
+          <label for="voice-emotion">让聊天模型按语境选择语气</label>
+          <button type="button" class="help" aria-label="按语境选择语气说明" aria-controls="voice-emotion-tip" aria-expanded="false"><span>?</span></button>
+          <input type="checkbox" id="voice-emotion" role="switch" aria-describedby="voice-emotion-tip">
+          <div role="tooltip" id="voice-emotion-tip" hidden>合成前根据上下文为各小句选择好奇、兴奋、共情等语气。标签只放进语音稿，QQ 文字保持原样。关闭或选取失败时直接朗读原稿。</div>
+        </div>
+        <small>开启后，每条符合长度要求的语音会多调用一次回复模型。</small>
+      </section>
+      <div class="footer">
+        <button type="submit">保存设置</button>
+        <span id="voice-status" role="status" aria-live="polite"></span>
+      </div>
+    </fieldset>
+    <button type="button" id="voice-retry" hidden>重新读取</button>
+  </form>
+</main>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(`voice-${id}`);
+  const fields = $("fields");
+  const key = $("key");
+  const retry = $("retry");
+  let hasKey = false;
+  let defaultGuide = "";
+  let activeHelp = null;
+
+  function showHelp(button) {
+    if (activeHelp) {
+      document.getElementById(activeHelp.getAttribute("aria-controls")).hidden = true;
+      activeHelp.setAttribute("aria-expanded", "false");
+    }
+    activeHelp = button;
+    if (button) {
+      document.getElementById(button.getAttribute("aria-controls")).hidden = false;
+      button.setAttribute("aria-expanded", "true");
+    }
+  }
+  for (const button of fields.querySelectorAll(".help")) {
+    button.addEventListener("pointerenter", (event) => {
+      if (event.pointerType === "mouse") showHelp(button);
+    });
+    button.addEventListener("pointerleave", (event) => {
+      if (event.pointerType === "mouse" && activeHelp === button) showHelp(null);
+    });
+    button.addEventListener("focus", () => {
+      if (button.matches(":focus-visible")) showHelp(button);
+    });
+    button.addEventListener("blur", () => {
+      if (activeHelp === button) showHelp(null);
+    });
+    button.addEventListener("click", () => showHelp(activeHelp === button ? null : button));
+  }
+  document.addEventListener("pointerdown", (event) => {
+    if (activeHelp && !activeHelp.contains(event.target)) showHelp(null);
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") showHelp(null);
+  });
+
+  function syncPolicy() {
+    const enabled = $("guidance").checked;
+    for (const id of ["auto", "requested", "guide", "reset"]) $(id).disabled = !enabled;
+    $("summary").textContent = enabled
+      ? "私聊和群聊都会使用这些提示，最终由模型决定是否发送语音。"
+      : "已暂停语音引导，保留下方设置。MaiBot 仍可按原有规则发送语音。";
+  }
+  $("guidance").addEventListener("change", syncPolicy);
+  $("reset").addEventListener("click", () => {
+    $("guide").value = defaultGuide;
+    status("已填入默认提示词，保存后生效。");
+  });
+
+  function status(message, error = false) {
+    $("status").textContent = message;
+    $("status").dataset.error = String(error);
+  }
+
+  function render(state) {
+    $("url").value = state.base_url;
+    $("model").value = state.model;
+    $("id").value = state.voice_id;
+    $("emotion").checked = state.emotion_enabled;
+    $("guidance").checked = state.guidance_enabled;
+    $("auto").checked = state.autonomous_voice;
+    $("requested").checked = state.prefer_requested_voice;
+    defaultGuide = state.default_voice_guide;
+    $("guide").value = state.voice_guide;
+    syncPolicy();
+    hasKey = state.has_api_key;
+    key.value = "";
+    key.required = !hasKey;
+    key.placeholder = hasKey ? "已配置，输入新 Key 可替换" : "输入业务空间的 API Key";
+    $("key-state").textContent = hasKey ? "已配置 API Key" : "尚未配置 API Key";
+  }
+
+  async function load() {
+    retry.hidden = true;
+    fields.disabled = true;
+    status("正在读取设置…");
+    try {
+      await window.maibot.ready;
+      render(await window.maibot.query("load_settings", {}));
+      status("");
+      fields.disabled = false;
+    } catch {
+      status("无法读取千问语音设置，请重试。", true);
+      $("key-state").textContent = "读取失败";
+      retry.hidden = false;
+    }
+  }
+
+  retry.addEventListener("click", load);
+  $("form").addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const args = {
+      base_url: $("url").value.trim(),
+      model: $("model").value,
+      voice_id: $("id").value.trim(),
+      emotion_enabled: $("emotion").checked,
+      guidance_enabled: $("guidance").checked,
+      autonomous_voice: $("auto").checked,
+      prefer_requested_voice: $("requested").checked,
+      voice_guide: $("guide").value.trim(),
+    };
+    if (key.value.trim()) args.api_key = key.value.trim();
+    fields.disabled = true;
+    status("正在保存…");
+    try {
+      const result = await window.maibot.action("save_settings", args);
+      if (result.error) {
+        status(result.error, true);
+      } else {
+        render(result);
+        status("已保存，下次回复生效。");
+      }
+    } catch {
+      status("保存请求未完成，请重新打开页面确认当前设置。", true);
+    } finally {
+      fields.disabled = false;
+    }
+  });
+
+  load();
+})();
+</script>

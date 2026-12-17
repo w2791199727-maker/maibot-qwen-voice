@@ -1,0 +1,42 @@
+{
+  "manifest_version": 2,
+  "id": "local.qwen-audio-tts",
+  "name": "千问语音 · 百炼 TTS",
+  "version": "1.2.0",
+  "description": "在 MaiBot 原生回复中使用百炼云端语音，可选择已有音色、调整语音回复时机，并让聊天模型为朗读稿逐句选择语气。",
+  "author": {
+    "name": "w2791199727-maker",
+    "url": "https://github.com/w2791199727-maker"
+  },
+  "license": "MIT",
+  "urls": {
+    "repository": "https://github.com/w2791199727-maker/maibot-qwen-voice",
+    "documentation": "https://github.com/w2791199727-maker/maibot-qwen-voice/blob/main/README.md",
+    "issues": "https://github.com/w2791199727-maker/maibot-qwen-voice/issues"
+  },
+  "host_application": {
+    "min_version": "1.4.9",
+    "max_version": "1.4.99"
+  },
+  "sdk": {
+    "min_version": "2.23.0",
+    "max_version": "2.99.99"
+  },
+  "capabilities": [
+    "llm.generate"
+  ],
+  "dependencies": [],
+  "llm_providers": [
+    {
+      "client_type": "dashscope_qwen_tts",
+      "name": "阿里云百炼语音合成"
+    }
+  ],
+  "i18n": {
+    "default_locale": "zh-CN",
+    "supported_locales": [
+      "zh-CN"
+    ]
+  },
+  "plugin_type": "provider"
+}

@@ -1,0 +1,36 @@
+{
+  "schema_version": 2,
+  "workspace_title": "千问语音",
+  "required_capabilities": ["custom_pages"],
+  "pages": [
+    {
+      "id": "voice",
+      "title": "千问语音",
+      "description": "配置百炼连接、复刻音色、语音触发引导和逐句语气",
+      "placement": "sidebar",
+      "icon": "settings",
+      "mode": "custom",
+      "layout": "document",
+      "entry": "webui/settings.html",
+      "queries": {
+        "load_settings": {"api": "voice_settings_get"}
+      },
+      "actions": {
+        "save_settings": {
+          "api": "voice_settings_save",
+          "parameters": {
+            "base_url": {"type": "string", "required": true, "max_length": 200},
+            "api_key": {"type": "string", "max_length": 512},
+            "model": {"type": "string", "required": true, "max_length": 40},
+            "voice_id": {"type": "string", "required": true, "max_length": 160},
+            "emotion_enabled": {"type": "boolean", "required": true},
+            "guidance_enabled": {"type": "boolean"},
+            "autonomous_voice": {"type": "boolean"},
+            "prefer_requested_voice": {"type": "boolean"},
+            "voice_guide": {"type": "string", "max_length": 2000}
+          }
+        }
+      }
+    }
+  ]
+}
